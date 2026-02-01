@@ -1,0 +1,8 @@
+{
+  "name": "ImoClone - Smart Messenger",
+  "description": "A feature-rich communication platform inspired by IMO, featuring instant messaging, AI-powered voice/video calls using Gemini Live, and a seamless cross-device experience.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}
