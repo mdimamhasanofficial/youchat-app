@@ -5,7 +5,8 @@ export class GeminiService {
   private ai: GoogleGenAI;
 
   constructor() {
-    this.ai = new GoogleGenAI({ apiKey: process.env.API_KEY || '' });
+    // Correct initialization as per guidelines: use a named parameter and process.env.API_KEY directly.
+    this.ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
   }
 
   async getChatResponse(message: string, history: { role: string; parts: { text: string }[] }[]) {
@@ -20,7 +21,8 @@ export class GeminiService {
           systemInstruction: "You are a friendly companion on a messaging app called ImoClone. Keep responses concise and natural for a chat interface.",
         }
       });
-      return response.text;
+      // response.text is a property, not a method. Returning a default string if undefined.
+      return response.text || "I'm not sure what to say.";
     } catch (error) {
       console.error("Gemini Error:", error);
       return "Sorry, I'm having trouble connecting right now.";
